@@ -26,6 +26,8 @@
 const SUPABASE_URL='https://udivydhattcbsxcocelf.supabase.co';
 const SUPABASE_KEY='sb_publishable_s96x5phj5BPlfub0sFX1BQ_W1-RlPmE';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// Esta versão pública não usa sessão Spotify; limpa tokens antigos deste navegador.
+['somvix_spotify_access_token','somvix_spotify_expiry','somvix_spotify_refresh_token','somvix_spotify_verifier','somvix_spotify_state'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)});
 const $=id=>document.getElementById(id);let items=[],current=-1,session=null,localLikes=JSON.parse(localStorage.getItem('somvix_likes')||'[]'),visitorId=localStorage.getItem('somvix_visitor_id')||crypto.randomUUID(),countedThisSession=new Set();localStorage.setItem('somvix_visitor_id',visitorId);
 function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===v));if(v==='library')renderPublicFavorites()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));$('adminBtn').onclick=()=>go('admin');
