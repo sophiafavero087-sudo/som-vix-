@@ -76,7 +76,7 @@ async function spotifySearch(){
 async function identifySpotifyLink(){
  const input=$('spotifyTrackUrl'),msg=$('identifySpotifyMsg');
  const raw=input.value.trim();
- const match=raw.match(/^https?:\\/\\/(open\\.)?spotify\\.com\\/(track|album)\\/[A-Za-z0-9]+/i);
+ const match=raw.match(/^https?:\/\/(open\.)?spotify\.com\/(track|album)\/[A-Za-z0-9]+/i);
  if(!match){msg.textContent='Cole um link válido de faixa ou álbum do Spotify.';return}
  msg.textContent='Lendo os dados públicos da música...';
  try{
