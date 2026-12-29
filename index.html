@@ -64,7 +64,33 @@ async function spotifyApi(path,method='GET',body){
 }
 async function spotifyReadState(){try{const s=await spotifyPlayer.getCurrentState();if(s){const t=s.track_window.current_track;$('spotifyNow').textContent=t.name+' — '+t.artists.map(a=>a.name).join(', ')+(s.paused?' · Pausado':' · Tocando')}}catch(e){}}
 function spotifyEscape(value=''){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-async function spotifySearch(){const query=$('spotifySearchInput').value.trim();if(!query){$('spotifySearchResults').textContent='Digite o nome de uma música ou artista.';return}$('spotifySearchResults').textContent='Pesquisando no Spotify...';try{const params=new URLSearchParams({q:query,type:'track,artist',market:'BR',limit:'10'});const result=await spotifyApi('/search?'+params.toString());const tracks=result.tracks?.items||[],artists=result.artists?.items||[];let html='';if(tracks.length){html+='<h3 style="margin:12px 0 6px">Músicas</h3>'+tracks.map(t=>{const img=t.album?.images?.[2]?.url||t.album?.images?.[0]?.url||'';return '<div class="row spotify-result"><img class="cover" style="object-fit:cover" src="'+spotifyEscape(img)+'" alt=""><div><strong>'+spotifyEscape(t.name)+'</strong><small>'+spotifyEscape((t.artists||[]).map(a=>a.name).join(', '))+' · '+spotifyEscape(t.album?.name||'')+'</small></div><button data-spotify-uri="'+spotifyEscape(t.uri)+'" aria-label="Tocar '+spotifyEscape(t.name)+'">▶</button></div>'}).join('')}if(artists.length){html+='<h3 style="margin:18px 0 6px">Artistas</h3>'+artists.map(a=>'<div class="row"><img class="cover" style="object-fit:cover" src="'+spotifyEscape(a.images?.[2]?.url||a.images?.[0]?.url||'')+'" alt=""><div><strong>'+spotifyEscape(a.name)+'</strong><small>Artista</small></div><a class="btn" style="text-decoration:none" href="'+spotifyEscape(a.external_urls?.spotify||'#')+'" target="_blank" rel="noopener">Abrir</a></div>').join('')}$('spotifySearchResults').innerHTML=html||'Nenhum resultado encontrado.'}catch(e){$('spotifySearchResults').textContent=e.message}}
+async function spotifySearch(){
+ const query=$('spotifySearchInput').value.trim();
+ if(!query){$('spotifySearchResults').textContent='Digite o nome de uma música ou artista.';return}
+ $('spotifySearchResults').textContent='Pesquisando músicas e artistas...';
+ try{
+  const makeParams=type=>new URLSearchParams({q:query,type,limit:'10'});
+  const [trackResult,artistResult]=await Promise.all([
+   spotifyApi('/search?'+makeParams('track').toString()),
+   spotifyApi('/search?'+makeParams('artist').toString())
+  ]);
+  const tracks=trackResult.tracks?.items||[];
+  const artists=artistResult.artists?.items||[];
+  let html='';
+  if(tracks.length){
+   html+='<h3 style="margin:12px 0 6px">Músicas ('+tracks.length+')</h3>'+tracks.map(t=>{
+    const img=t.album?.images?.[2]?.url||t.album?.images?.[0]?.url||'';
+    return '<div class="row spotify-result"><img class="cover" style="object-fit:cover" src="'+spotifyEscape(img)+'" alt=""><div><strong>'+spotifyEscape(t.name)+'</strong><small>'+spotifyEscape((t.artists||[]).map(a=>a.name).join(', '))+' · '+spotifyEscape(t.album?.name||'')+'</small></div><button data-spotify-uri="'+spotifyEscape(t.uri)+'" aria-label="Tocar '+spotifyEscape(t.name)+'">▶</button></div>'
+   }).join('');
+  }
+  if(artists.length){
+   html+='<h3 style="margin:18px 0 6px">Artistas ('+artists.length+')</h3>'+artists.map(a=>'<div class="row"><img class="cover" style="object-fit:cover" src="'+spotifyEscape(a.images?.[2]?.url||a.images?.[0]?.url||'')+'" alt=""><div><strong>'+spotifyEscape(a.name)+'</strong><small>Artista</small></div><a class="btn" style="text-decoration:none" href="'+spotifyEscape(a.external_urls?.spotify||'#')+'" target="_blank" rel="noopener">Abrir</a></div>').join('');
+  }
+  $('spotifySearchResults').innerHTML=html||'Nenhum resultado retornado pelo Spotify para “'+spotifyEscape(query)+'”. Tente pesquisar apenas o nome do artista ou da música.';
+ }catch(e){
+  $('spotifySearchResults').textContent='O Spotify não conseguiu fazer a busca: '+e.message;
+ }
+}
 $('spotifySearchBtn').onclick=spotifySearch;$('spotifySearchInput').addEventListener('keydown',e=>{if(e.key==='Enter')spotifySearch()});
 $('spotifySearchResults').addEventListener('click',async e=>{const btn=e.target.closest('button[data-spotify-uri]');if(!btn)return;try{if(!spotifyDeviceId)throw new Error('Aguarde o player Spotify ficar pronto.');const uri=btn.dataset.spotifyUri;await spotifyApi('/me/player/play?device_id='+encodeURIComponent(spotifyDeviceId),'PUT',{uris:[uri]});spotifyMsg('Reprodução solicitada no player SOM VIX.')}catch(err){spotifyMsg(err.message)}});
 
