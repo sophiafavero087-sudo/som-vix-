@@ -1,0 +1,8 @@
+{
+  "name": "SOM VIX",
+  "short_name": "SOM VIX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d0a",
+  "theme_color": "#101510"
+}
