@@ -5,6 +5,48 @@
 <link rel="manifest" href="manifest.json"><title>SOM VIX — Música sem limites</title>
 <style>
 :root{--bg:#080b10;--panel:#121923;--panel2:#192331;--green:#7cf0b0;--muted:#9aa8b8;--line:#263342}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3b36 0,transparent 45%),var(--bg);color:#f4f8fb;font:15px system-ui;padding:16px 16px 150px}.wrap{max-width:960px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:950;letter-spacing:2px;color:var(--green)}button{cursor:pointer}.btn{border:0;border-radius:13px;padding:11px 16px;background:var(--green);color:#07130d;font-weight:850}.hero{position:relative;overflow:hidden;min-height:220px;border:1px solid #35564c;border-radius:25px;margin:20px 0;padding:28px;background:linear-gradient(115deg,#173b34,#101b26 70%);display:flex;align-items:center;justify-content:space-between;gap:15px}.hero h1{font-size:clamp(38px,8vw,64px);letter-spacing:-2px;margin:0;color:#f5fff9;text-shadow:0 4px 25px #0006}.hero p{color:#c1d8ce;margin:8px 0 0}.record{width:145px;height:145px;flex:0 0 145px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#242a30 4px 5px,#101317 6px 8px);display:grid;place-items:center;box-shadow:0 15px 35px #0008;animation:spin 7s linear infinite}.record:before{content:"";width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#0d1720 0 5px,#7cf0b0 6px 9px,#285c4b 10px 100%);border:2px solid #9bf5c4}@keyframes spin{to{transform:rotate(360deg)}}.search{display:flex;gap:9px;margin:18px 0}.search input,.panel input{width:100%;min-width:0;padding:14px;border-radius:13px;border:1px solid var(--line);background:#0d141d;color:white;outline:none}.search input:focus,.panel input:focus{border-color:var(--green)}h2{font-size:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,.panel{background:var(--panel);border:1px solid #202d3b;border-radius:17px;padding:13px}.cover{width:100%;aspect-ratio:1;border-radius:12px;background:linear-gradient(145deg,#25483d,#111923);display:grid;place-items:center;color:var(--green);font-size:45px}.name{font-weight:800;margin-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.artist,.muted{color:var(--muted);font-size:13px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.actions button,.row button{border:0;background:none;color:white;font-size:21px}.round{background:var(--green)!important;color:#06120b!important;border-radius:50%;width:39px;height:39px}.row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.row .cover{width:52px;height:52px;flex:0 0 52px;font-size:23px}.row>div:nth-child(2){flex:1;min-width:0}.row strong,.row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:var(--muted);font-size:12px}.ranknum{width:27px;color:var(--green);font-size:19px;font-weight:900}.view{display:none}.view.active{display:block}.empty{padding:22px;text-align:center;background:var(--panel);border-radius:13px;color:var(--muted)}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#0d141df5;border-top:1px solid var(--line);padding:12px 4px calc(12px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:var(--muted);font-size:12px}.nav .active{color:var(--green)}.player{position:fixed;z-index:6;bottom:69px;left:8px;right:8px;max-width:700px;margin:auto;background:#1a2930;border:1px solid #3c6256;border-radius:17px;padding:12px;display:none;box-shadow:0 10px 35px #0009}.player.show{display:block}.pinner{display:flex;align-items:center;gap:10px}.pcover{width:42px;height:42px;border-radius:9px;background:#203c35;display:grid;place-items:center;color:var(--green)}.pinfo{flex:1;min-width:0}.pinfo strong,.pinfo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pinfo small{color:#b4c5bb}.pinner button{background:none;border:0;color:white;font-size:21px}.progress{height:4px;background:#526054;margin-top:9px;border-radius:9px}.progress i{display:block;background:var(--green);height:100%;width:0;border-radius:9px}.panel{margin:14px 0}.panel label{display:block;color:#dce8e0;font-size:13px;margin:10px 0}.panel input{display:block;margin-top:6px}.hidden{display:none!important}.hint{color:var(--muted);font-size:13px;line-height:1.5}.stat{font-size:12px;color:var(--green);margin-top:5px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:35px 42px}.record{width:175px;height:175px;flex-basis:175px}}@media(max-width:390px){.hero{padding:20px}.record{width:95px;height:95px;flex-basis:95px}.hero h1{font-size:36px}}
+
+/* SOM VIX — camada visual premium */
+:root{--bg:#070a0e;--panel:#101720;--panel2:#17232c;--green:#8bffc1;--muted:#a2b0bc;--line:#25343e}
+body{background:radial-gradient(ellipse at 68% -20%,#1d5140 0,transparent 38%),radial-gradient(ellipse at 5% 40%,#102b2c 0,transparent 30%),var(--bg);padding:24px 22px 145px}
+.wrap{max-width:1180px}
+.top{padding:8px 2px 18px}
+.logo{font-size:29px;letter-spacing:3px;text-shadow:0 0 24px #7cf0b055}
+.btn{background:linear-gradient(135deg,#a4ffd0,#5cdaa0);box-shadow:0 7px 22px #65e9a533;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero{min-height:290px;border-radius:30px;margin:12px 0 28px;padding:38px 44px;background:linear-gradient(112deg,#123b31 0%,#10251f 43%,#111b27 100%);border:1px solid #376b56;box-shadow:0 22px 60px #0005}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:90px;top:-190px;background:#8bffc10d;filter:blur(4px);pointer-events:none}
+.hero h1{font-size:clamp(48px,7vw,76px);letter-spacing:-3px}
+.hero p{font-size:16px;color:#d0e9dc}
+.record{width:190px;height:190px;flex-basis:190px;border:1px solid #ffffff18;box-shadow:0 18px 48px #0009,0 0 42px #7cf0b022}
+.search{max-width:720px;margin:22px 0 30px}
+.search input{border-radius:16px;padding:16px 19px;background:#101820;border-color:#2a3a45;font-size:15px}
+h2{font-size:22px;letter-spacing:-.5px;margin:28px 0 16px}
+.grid{gap:16px}
+.card{padding:13px;border-radius:20px;background:linear-gradient(155deg,#17232c,#0e151d);border-color:#263641;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);border-color:#6bdba5;box-shadow:0 16px 35px #0006}
+.cover{border-radius:15px;background:radial-gradient(circle at 70% 20%,#4b8c70 0,transparent 28%),linear-gradient(145deg,#234d40,#14232c 58%,#10151d);color:#baffd8;text-shadow:0 3px 20px #7cf0b077}
+.name{font-size:15px;margin-top:13px}
+.artist{margin-top:4px}
+.actions{margin-top:13px}
+.actions button:not(.round){font-size:24px;color:#a8b9b1}
+.round{width:43px;height:43px;box-shadow:0 5px 15px #7cf0b044;transition:transform .2s}
+.round:hover{transform:scale(1.08)}
+.row{padding:13px 10px;border-radius:13px;border-bottom:1px solid #ffffff0b;transition:background .2s}
+.row:hover{background:#ffffff08}
+.row .cover{border-radius:12px}
+.player{bottom:82px;background:linear-gradient(110deg,#172b27,#17232c);border:1px solid #4a8068;border-radius:20px;padding:14px 16px;box-shadow:0 18px 55px #000b}
+.progress{height:5px;background:#40544a}
+.progress i{background:linear-gradient(90deg,#63d99c,#b2ffd4)}
+.nav{backdrop-filter:blur(18px);background:#0b1218ed;border-top:1px solid #263640;padding-top:14px}
+.nav button{font-weight:650;min-width:62px;transition:color .2s,transform .2s}
+.nav button.active{color:var(--green);transform:translateY(-2px)}
+.panel{border-radius:20px;background:linear-gradient(145deg,#141f28,#0e151d);border-color:#2a3b45}
+.empty{border:1px dashed #344b4c;background:#111b22;border-radius:18px;padding:30px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:42px 55px}.record{width:205px;height:205px;flex-basis:205px}}
+@media(min-width:980px){body{padding:28px 38px 120px 220px}.wrap{max-width:1220px}.nav{left:28px;right:auto;top:145px;bottom:auto;width:160px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px 12px;border:1px solid #263640;border-radius:20px;background:#0d151df2}.nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;font-size:14px}.nav button.active{background:#18352a}.player{bottom:22px;left:auto;right:38px;width:min(540px,calc(100% - 260px))}}
+@media(max-width:520px){body{padding:14px 13px 145px}.hero{min-height:205px;padding:23px;border-radius:23px}.hero h1{font-size:43px}.record{width:112px;height:112px;flex-basis:112px}.hero p{font-size:13px}.grid{gap:11px}.card{padding:10px;border-radius:16px}.player{bottom:76px}.top .btn{padding:10px 12px;font-size:12px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
